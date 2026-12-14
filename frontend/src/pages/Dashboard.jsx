@@ -11,10 +11,7 @@ function buildTrendTooltip(label, detail, pct, unit = '') {
   const cur = `${formatNumber(detail.current)}${unit}`;
   const prev = `${formatNumber(detail.previous)}${unit}`;
   const sign = pct >= 0 ? '+' : '−';
-  const lines = [
-    'Изменение за месяц',
-    `${label}: сейчас ${cur}, в прошлом месяце ${prev}`,
-  ];
+  const lines = ['Изменение за месяц', `${label}: сейчас ${cur}, в прошлом месяце ${prev}`];
   // При нуле в прошлом месяце процента нет (backend отдаёт pct=0 для 0→0);
   // формула с делением на ноль была бы математически неверной.
   if (detail.previous !== 0) {

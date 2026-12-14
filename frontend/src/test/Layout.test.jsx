@@ -217,7 +217,11 @@ describe('Layout', () => {
           </AuthContext.Provider>
         );
       }
-      render(<TestRouter><ProgressWrapper /></TestRouter>);
+      render(
+        <TestRouter>
+          <ProgressWrapper />
+        </TestRouter>,
+      );
       await act(async () => {});
       act(() => vi.advanceTimersByTime(1000));
       fireEvent.click(screen.getByText('progress'));

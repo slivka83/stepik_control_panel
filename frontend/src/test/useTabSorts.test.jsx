@@ -3,11 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 import { useTabSorts } from '../hooks/useTabSorts';
 
 const COLUMNS = {
-  months: [
-    { key: 'month', numeric: true },
-    { key: 'students', numeric: true },
-    { key: 'title' },
-  ],
+  months: [{ key: 'month', numeric: true }, { key: 'students', numeric: true }, { key: 'title' }],
   courses: [{ key: 'title' }, { key: 'total', numeric: true }],
 };
 

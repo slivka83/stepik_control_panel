@@ -112,10 +112,10 @@ async def get_submissions(
         .where(Submission.course_id.in_(selected_course_ids), Submission.is_author.is_(False))
         .group_by("year")
     )
-    for row in year_students_result.all():
-        y = int(row.year)
+    for year_row in year_students_result.all():
+        y = int(year_row.year)
         if y in year_stats:
-            year_stats[y]["students"] = row.students
+            year_stats[y]["students"] = year_row.students
     years = []
     for y in sorted(year_stats):
         agg = year_stats[y]

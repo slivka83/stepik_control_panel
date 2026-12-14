@@ -529,10 +529,7 @@ describe('Courses', () => {
         ],
       },
     });
-    const twoCourses = [
-      defaultCourse,
-      { ...defaultCourse, id: '2', title: 'C2', stepik_course_id: 200 },
-    ];
+    const twoCourses = [defaultCourse, { ...defaultCourse, id: '2', title: 'C2', stepik_course_id: 200 }];
     render(
       <TestRouter syncValue={makeSyncValue(twoCourses)}>
         <Courses />
@@ -580,9 +577,7 @@ describe('Courses', () => {
       </TestRouter>,
     );
     fireEvent.click(screen.getByText('Воронка'));
-    await waitFor(() =>
-      expect(api.get).toHaveBeenCalledWith('/courses/1/funnel', { params: { view: 'modules' } }),
-    );
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/courses/1/funnel', { params: { view: 'modules' } }));
     expect(await screen.findByText('Записались')).toBeInTheDocument();
     expect(screen.getByText('Модуль 1. Введение')).toBeInTheDocument();
     expect(screen.getByText('Получили сертификат')).toBeInTheDocument();
@@ -618,9 +613,7 @@ describe('Courses', () => {
     fireEvent.click(screen.getByText('Воронка'));
     await screen.findByText('Модуль 1. Введение');
     fireEvent.click(screen.getByLabelText('Уроки'));
-    await waitFor(() =>
-      expect(api.get).toHaveBeenLastCalledWith('/courses/1/funnel', { params: { view: 'lessons' } }),
-    );
+    await waitFor(() => expect(api.get).toHaveBeenLastCalledWith('/courses/1/funnel', { params: { view: 'lessons' } }));
     expect(await screen.findByText('Урок 1. Введение')).toBeInTheDocument();
   });
 

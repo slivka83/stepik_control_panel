@@ -31,10 +31,7 @@ export default function CourseStructureMatrix({ modules = [], metric = 'views', 
       }
     }
   }
-  const maxSteps = Math.max(
-    1,
-    ...modules.flatMap((mod) => (mod.lessons || []).map((l) => (l.steps || []).length)),
-  );
+  const maxSteps = Math.max(1, ...modules.flatMap((mod) => (mod.lessons || []).map((l) => (l.steps || []).length)));
 
   const rows = [];
   modules.forEach((mod) => {

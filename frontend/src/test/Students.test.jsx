@@ -80,7 +80,10 @@ describe('Students', () => {
 
   it('renders all four cohort labels', () => {
     render(
-      <TestRouter authValue={AUTH_VALUE} syncValue={makeSyncValue({ active: 100, passive: 50, fading: 30, sleeping: 20 })}>
+      <TestRouter
+        authValue={AUTH_VALUE}
+        syncValue={makeSyncValue({ active: 100, passive: 50, fading: 30, sleeping: 20 })}
+      >
         <Students />
       </TestRouter>,
     );
@@ -401,7 +404,8 @@ describe('Students', () => {
   it('passes course_ids to the students fetch when a filter is active', async () => {
     mockStudentsApi([makeStudent()]);
     render(
-      <TestRouter authValue={AUTH_VALUE}
+      <TestRouter
+        authValue={AUTH_VALUE}
         syncValue={makeSyncValue(
           { active: 1, passive: 0, fading: 0, sleeping: 0 },
           { selectedCourseIds: ['u1', 'u2'], isFilterActive: true },

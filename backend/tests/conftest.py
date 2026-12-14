@@ -7,6 +7,12 @@ os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
 os.environ["REDIS_URL"] = "redis://localhost:6379/1"
 os.environ["STEPIK_CLIENT_ID"] = "test_client_id"
 os.environ["STEPIK_CLIENT_SECRET"] = "test_client_secret"
+# Regression: a developer's local .env (custom FRONTEND_PORT / public URLs)
+# must not leak into tests that assert built-in defaults.
+os.environ["FRONTEND_PORT"] = "3000"
+os.environ.pop("FRONTEND_URL_OVERRIDE", None)
+os.environ.pop("STEPIK_REDIRECT_URI_OVERRIDE", None)
+os.environ.pop("ALLOWED_ORIGINS", None)
 
 import pytest
 import pytest_asyncio

@@ -127,8 +127,7 @@ export function useServerTable({
   }, [sort.key, sort.dir, resetKey]);
 
   useEffect(() => {
-    const changed =
-      prevLastSyncRef.current !== undefined && syncStatus.last_sync !== prevLastSyncRef.current;
+    const changed = prevLastSyncRef.current !== undefined && syncStatus.last_sync !== prevLastSyncRef.current;
     prevLastSyncRef.current = syncStatus.last_sync;
     if (!active || !changed) return;
     // setPage(1) на уже первой странице — no-op, поэтому явно перезапрашиваем:

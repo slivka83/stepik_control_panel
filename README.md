@@ -115,7 +115,7 @@ alembic current
 │   │   ├── pages/        # Страницы + конфигурации колонок (pages/*/columns.jsx)
 │   │   ├── hooks/        # useTabState, useTabSorts, useServerTable
 │   │   ├── contexts/     # AuthContext, SyncContext
-│   │   ├── utils/        # format, formatNumber, monthWindow, financials
+│   │   ├── utils/        # format, formatNumber, monthWindow, financials, sorting
 │   │   ├── api.js / config.js / session.js
 │   │   ├── constants.jsx # Цвета (CHART_COLORS), лейблы, навигация, когорты
 │   │   └── test/         # Frontend тесты (vitest + jsdom)
@@ -135,11 +135,11 @@ alembic current
 ### Тестирование
 
 ```bash
-# Backend — 576 тестов (live-PG проверки пропускаются без запущенного PostgreSQL)
+# Backend — 604 теста (8 live-PG проверок пропускаются без запущенного PostgreSQL)
 cd backend
 python -m pytest tests/ -v
 
-# Frontend — 446 тестов
+# Frontend — 451 тест
 cd frontend
 npx vitest run
 ```
@@ -183,5 +183,5 @@ alembic downgrade -1
 
 | Файл | Описание |
 |---|---|
-| [`docs/api_propose.md`](docs/api_propose.md) | Архивный каталог полей Stepik API (не схема БД) |
 | [`AGENTS.md`](AGENTS.md) | Архитектура, синхронизация, тесты |
+| [`CHANGELOG.md`](CHANGELOG.md) | История изменений |

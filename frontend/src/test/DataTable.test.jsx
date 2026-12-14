@@ -91,9 +91,7 @@ describe('DataTable', () => {
       { id: 2, date: '2026-03-01' },
       { id: 3, date: '2025-12-31' },
     ];
-    const dateColumns = [
-      { key: 'date', label: 'Дата', width: 'w-[100%]', naturalDir: 'desc' },
-    ];
+    const dateColumns = [{ key: 'date', label: 'Дата', width: 'w-[100%]', naturalDir: 'desc' }];
     render(
       <DataTable
         columns={dateColumns}

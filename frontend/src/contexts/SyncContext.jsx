@@ -84,9 +84,7 @@ export function SyncProvider({ children }) {
       const courseIds = filterRef.current;
       const courseParams = courseIds === null ? {} : { params: { course_ids: courseIds.join(',') } };
       const results = await Promise.allSettled(
-        ENDPOINTS.map((ep) =>
-          api.get(ep.url, ep.unfiltered ? { signal } : { signal, ...courseParams }),
-        ),
+        ENDPOINTS.map((ep) => api.get(ep.url, ep.unfiltered ? { signal } : { signal, ...courseParams })),
       );
 
       if (myId !== fetchIdRef.current) return;
@@ -176,10 +174,7 @@ export function SyncProvider({ children }) {
       // Ignore ids of courses that disappeared since the filter was applied:
       // otherwise the "everything selected" shortcut fires while some visible
       // checkbox is still unchecked.
-      const prev =
-        filterRef.current === null
-          ? null
-          : filterRef.current.filter((cid) => availableSet.has(cid));
+      const prev = filterRef.current === null ? null : filterRef.current.filter((cid) => availableSet.has(cid));
       let next;
       if (prev === null) {
         next = available.filter((cid) => cid !== id);

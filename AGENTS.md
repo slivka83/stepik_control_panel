@@ -592,8 +592,7 @@ python scripts/rebuild_marts.py
 
 ## Документация
 
-- `docs/api_propose.md` — **архивный** каталог полей Stepik API (ранний вариант `dim_*`/`bridge_*`; таблиц из него в БД нет, актуальная схема — `raw_*` → витрины)
-- `docs/` — прочие рабочие заметки
+Актуальная схема и правила описаны в этом файле и в `README.md`; устаревший архивный каталог полей Stepik API удалён.
 
 ## Константы
 
@@ -607,7 +606,7 @@ URL-ы Stepik: `STEPIK_API_BASE` и `STEPIK_OAUTH_TOKEN_URL` в `app/services/st
 
 ## Тесты
 
-604 passed, 0 skipped на SQLite-фикстурах в текущем окружении (live-PG тесты автоматически пропускаются без `DATABASE_URL`). Frontend: 451 passed.
+596 passed, 8 skipped (live-PG тесты автоматически пропускаются без `DATABASE_URL`; всего 604 теста). Frontend: 451 passed.
 | Файл | Тестов | Что тестирует |
 |---|---|---|
 | `tests/test_stepik_api.py` | 26 | `_request`, `exchange_code`, `refresh_token`, `get_user_profile` (только `/stepics/1`, **без fallback на общий `/users`** — регрессия фантомной учётной записи), **изоляция event loop** (HTTP-клиент на каждый цикл — иначе sync падал с «bound to a different event loop»), **повтор при сетевом таймауте/обрыве соединения** (ReadTimeout не убивает многочасовой sync) |

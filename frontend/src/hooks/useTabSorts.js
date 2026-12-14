@@ -17,10 +17,7 @@ export function useTabSorts(tabColumns, initialSorts) {
     setSorts((prev) => {
       const cur = prev[tab] || { key: null, dir: 'asc' };
       const cfg = tabColumns[tab]?.find((c) => c.key === key);
-      const next =
-        cur.key === key
-          ? { key, dir: cur.dir === 'asc' ? 'desc' : 'asc' }
-          : { key, dir: firstSortDir(cfg) };
+      const next = cur.key === key ? { key, dir: cur.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: firstSortDir(cfg) };
       return { ...prev, [tab]: next };
     });
   };

@@ -112,11 +112,7 @@ export default function RevenueChart({ data = [] }) {
               tickCount={6}
               tickFormatter={(value) => (value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, '')}k` : value)}
             />
-            <Bar
-              dataKey="income"
-              stackId="a"
-              shape={(props) => <ChartBarShape {...shapeProps} {...props} />}
-            >
+            <Bar dataKey="income" stackId="a" shape={(props) => <ChartBarShape {...shapeProps} {...props} />}>
               {chartData.map((entry, i) => (
                 <Cell
                   key={`cell-income-${entry.month}`}
@@ -144,7 +140,11 @@ export default function RevenueChart({ data = [] }) {
       {activeEntry && (
         <ChartTooltip x={tooltipPos.x} y={tooltipPos.y} anchor="right">
           <ChartTooltipTitle>{activeEntry.month}</ChartTooltipTitle>
-          <ChartTooltipRow label="Доход" value={`${(activeEntry.income ?? 0).toLocaleString('ru-RU')} ₽`} color={COLOR} />
+          <ChartTooltipRow
+            label="Доход"
+            value={`${(activeEntry.income ?? 0).toLocaleString('ru-RU')} ₽`}
+            color={COLOR}
+          />
           <ChartTooltipRow
             label="Комиссия"
             value={`${(activeEntry.commission ?? 0).toLocaleString('ru-RU')} ₽`}

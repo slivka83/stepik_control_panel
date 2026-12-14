@@ -139,11 +139,7 @@ export default function ActiveStudentsChart({
                 return value.toLocaleString('ru-RU');
               }}
             />
-            <Bar
-              dataKey="light"
-              stackId="a"
-              shape={(props) => <ChartBarShape {...shapeProps} {...props} />}
-            >
+            <Bar dataKey="light" stackId="a" shape={(props) => <ChartBarShape {...shapeProps} {...props} />}>
               {chartData.map((entry, i) => (
                 <Cell
                   key={`cell-light-${entry.month}`}

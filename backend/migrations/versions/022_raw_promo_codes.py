@@ -59,8 +59,7 @@ def upgrade() -> None:
         "ON CONFLICT (endpoint_name) DO NOTHING"
     )
     values = ", ".join(
-        f"({_sql_literal('promo_codes')}, {_sql_literal(api)}, {_sql_literal(db)}, "
-        f"{_sql_literal(db_type)}, TRUE)"
+        f"({_sql_literal('promo_codes')}, {_sql_literal(api)}, {_sql_literal(db)}, {_sql_literal(db_type)}, TRUE)"
         for api, db, db_type in FIELDS
     )
     op.execute(

@@ -1,11 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  CHART_COLORS,
-  COHORT_COLORS,
-  COHORT_LABELS,
-  COHORT_DAYS,
-  NAV_GROUPS,
-} from '../constants.jsx';
+import { CHART_COLORS, COHORT_COLORS, COHORT_LABELS, COHORT_DAYS, NAV_GROUPS } from '../constants.jsx';
 
 describe('Constants', () => {
   describe('CHART_COLORS', () => {

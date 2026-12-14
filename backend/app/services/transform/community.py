@@ -79,10 +79,10 @@ async def transform_community(session: AsyncSession):
     comments = [cm for row in r if isinstance(cm := _ensure_json(row[0]), dict)]
 
     total_comments = 0
-    comments_monthly = {}
+    comments_monthly: dict[str, int] = {}
     total_solutions = 0
-    solutions_monthly = {}
-    per_course_comments = {}
+    solutions_monthly: dict[str, int] = {}
+    per_course_comments: dict[str, int] = {}
 
     step_course = await build_step_course_map(session)
     lesson_course = await build_lesson_course_map(session)

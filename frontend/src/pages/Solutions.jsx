@@ -93,11 +93,7 @@ export default function Solutions() {
           value={avgSuccess}
           suffix="%"
           color={
-            avgSuccess < SUCCESS_BAD_PCT
-              ? 'crimson-alert'
-              : avgSuccess < SUCCESS_OK_PCT
-                ? 'amber-alert'
-                : 'neon-green'
+            avgSuccess < SUCCESS_BAD_PCT ? 'crimson-alert' : avgSuccess < SUCCESS_OK_PCT ? 'amber-alert' : 'neon-green'
           }
         />
       </div>

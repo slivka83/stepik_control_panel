@@ -5,7 +5,6 @@ Revises: 017, 20fc60296db6
 Create Date: 2026-08-28
 """
 
-
 revision = "018"
 down_revision = ("017", "20fc60296db6")
 branch_labels = None

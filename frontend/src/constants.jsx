@@ -4,7 +4,6 @@ export const CHART_COLORS = {
   panelBg: '#162032',
 };
 
-
 export const COHORT_COLORS = {
   active: '#4ade80',
   passive: '#38bdf8',
@@ -30,7 +29,6 @@ export const COHORT_DAYS = {
   fading: 'Активность 30–90 дней назад',
   sleeping: 'Активность > 90 дней назад',
 };
-
 
 export const NAV_GROUPS = [
   {

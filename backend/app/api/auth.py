@@ -44,12 +44,11 @@ def create_session_token(user_id: str) -> str:
 def verify_session_token(token: str) -> str | None:
     serializer = _get_serializer()
     try:
-        user_id = serializer.loads(
+        return serializer.loads(
             token,
             salt="session",
             max_age=_session_ttl_hours() * 3600,
         )
-        return user_id
     except (BadSignature, SignatureExpired):
         return None
 
@@ -115,8 +114,11 @@ def _profile_stepik_id(profile: dict) -> int | None:
     """
     if not isinstance(profile, dict):
         return None
+    value = profile.get("user")
+    if value is None:
+        return None
     try:
-        return int(profile.get("user"))
+        return int(value)
     except (TypeError, ValueError):
         return None
 

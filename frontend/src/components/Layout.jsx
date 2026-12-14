@@ -28,8 +28,7 @@ function formatDateTime(iso) {
 
 function Sidebar() {
   const { user, loading, authError, login, logout } = useAuth();
-  const { syncStatus, updateSyncStatus, data, isFilterActive, selectedCourseIds, refresh } =
-    useSync();
+  const { syncStatus, updateSyncStatus, data, isFilterActive, selectedCourseIds, refresh } = useSync();
   const [syncing, setSyncing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [syncError, setSyncError] = useState(null);

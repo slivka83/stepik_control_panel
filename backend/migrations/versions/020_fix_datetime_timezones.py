@@ -32,9 +32,7 @@ def upgrade() -> None:
     for table, columns in COLUMNS_TO_FIX:
         for col in columns:
             op.execute(
-                f"ALTER TABLE {table} ALTER COLUMN {col} "
-                f"TYPE TIMESTAMP WITH TIME ZONE "
-                f"USING {col} AT TIME ZONE 'UTC'"
+                f"ALTER TABLE {table} ALTER COLUMN {col} TYPE TIMESTAMP WITH TIME ZONE USING {col} AT TIME ZONE 'UTC'"
             )
 
 

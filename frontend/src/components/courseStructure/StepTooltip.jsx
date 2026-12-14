@@ -26,10 +26,11 @@ export default function StepTooltip({ tooltip }) {
       </div>
       <div className="text-gray-300 text-xs">
         <div>Просмотры: {fmtNum(tooltip.step.viewed_by)}</div>
-        <div>Решений: {fmtNum(tooltip.step.total)} · Успешных: {fmtNum(tooltip.step.correct)}</div>
         <div>
-          Успешность:{' '}
-          {tooltip.step.total ? `${Math.round((tooltip.step.correct / tooltip.step.total) * 100)}%` : '—'}
+          Решений: {fmtNum(tooltip.step.total)} · Успешных: {fmtNum(tooltip.step.correct)}
+        </div>
+        <div>
+          Успешность: {tooltip.step.total ? `${Math.round((tooltip.step.correct / tooltip.step.total) * 100)}%` : '—'}
         </div>
         <div>
           Оценка:{' '}

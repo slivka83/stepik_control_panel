@@ -176,8 +176,9 @@ def filter_financials(data: dict, selected_stepik_ids: set[int], course_meta: di
 
         code = b.get("promo_code")
         if code:
+            code_key = str(code)
             ps = promo_stats.setdefault(
-                code,
+                code_key,
                 {
                     "promo_code": code,
                     "payments": 0,
@@ -194,7 +195,8 @@ def filter_financials(data: dict, selected_stepik_ids: set[int], course_meta: di
         last_utm = b.get("last_course_click_utm")
         source = last_utm.get("utm_source") if isinstance(last_utm, dict) else None
         if source:
-            label = UTM_SOURCE_LABELS.get(source, source)
+            source_key = str(source)
+            label = UTM_SOURCE_LABELS.get(source_key, source_key)
             us = utm_stats.setdefault(
                 label,
                 {
@@ -354,8 +356,8 @@ async def filter_community(db: AsyncSession, data: dict, selected_stepik_ids: se
             ratings.append(avg)
     average_rating = round(sum(ratings) / len(ratings), 2) if ratings else 0.0
 
-    comments_monthly = {}
-    solutions_monthly = {}
+    comments_monthly: dict[str, int] = {}
+    solutions_monthly: dict[str, int] = {}
     total_comments = 0
     total_solutions = 0
     if selected_stepik_ids:

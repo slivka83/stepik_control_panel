@@ -121,7 +121,9 @@ describe('useServerTable', () => {
   it('refetches the current page after a new sync', async () => {
     let setSyncValue;
     function Wrapper({ children }) {
-      const [value, setValue] = useState(baseSync({ syncStatus: { in_progress: false, last_sync: '2026-07-01T00:00:00' } }));
+      const [value, setValue] = useState(
+        baseSync({ syncStatus: { in_progress: false, last_sync: '2026-07-01T00:00:00' } }),
+      );
       setSyncValue = setValue;
       return (
         <AuthContext.Provider value={AUTH_VALUE}>
@@ -174,9 +176,7 @@ describe('useServerTable', () => {
 
     await waitFor(() => expect(api.get).toHaveBeenCalledTimes(1));
 
-    act(() =>
-      setSyncValue(baseSync({ syncStatus: { in_progress: false, last_sync: '2026-08-01T00:00:00' } })),
-    );
+    act(() => setSyncValue(baseSync({ syncStatus: { in_progress: false, last_sync: '2026-08-01T00:00:00' } })));
     await waitFor(() => expect(api.get).toHaveBeenCalledTimes(2));
   });
 
@@ -203,9 +203,7 @@ describe('useServerTable', () => {
     );
 
     await waitFor(() => expect(api.get).toHaveBeenCalledTimes(1));
-    act(() =>
-      setSyncValue(baseSync({ syncStatus: { in_progress: false, last_sync: '2026-08-01T00:00:00' } })),
-    );
+    act(() => setSyncValue(baseSync({ syncStatus: { in_progress: false, last_sync: '2026-08-01T00:00:00' } })));
     await waitFor(() => expect(api.get).toHaveBeenCalledTimes(2));
   });
 

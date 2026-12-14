@@ -101,11 +101,7 @@ export function AuthProvider({ children }) {
     }
   };
 
-  return (
-    <AuthContext.Provider value={{ user, loading, authError, login, logout }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, loading, authError, login, logout }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

@@ -179,11 +179,7 @@ export default function SubmissionsChart({
                 return value.toLocaleString('ru-RU');
               }}
             />
-            <Bar
-              dataKey="correct"
-              stackId="a"
-              shape={(props) => <ChartBarShape {...shapeProps} {...props} />}
-            >
+            <Bar dataKey="correct" stackId="a" shape={(props) => <ChartBarShape {...shapeProps} {...props} />}>
               {chartData.map((entry, i) => (
                 <Cell
                   key={`cell-correct-${entry.month}`}
@@ -192,11 +188,7 @@ export default function SubmissionsChart({
               ))}
             </Bar>
             {hasPublished && (
-              <Bar
-                dataKey="published"
-                stackId="a"
-                shape={(props) => <ChartBarShape {...shapeProps} {...props} />}
-              >
+              <Bar dataKey="published" stackId="a" shape={(props) => <ChartBarShape {...shapeProps} {...props} />}>
                 {chartData.map((entry, i) => (
                   <Cell
                     key={`cell-published-${entry.month}`}

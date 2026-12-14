@@ -177,14 +177,16 @@ async def transform_financials(session: AsyncSession):
 
         code = b.get("promo_code")
         if code:
-            ps = promo_stats.setdefault(code, _new_bucket(promo_code=code, last_used=_time_str(b.get("time"))))
+            code_key = str(code)
+            ps = promo_stats.setdefault(code_key, _new_bucket(promo_code=code, last_used=_time_str(b.get("time"))))
             _apply_benefit(ps, b)
             ps["last_used"] = max(ps["last_used"], _time_str(b.get("time")))
 
         last_utm = b.get("last_course_click_utm") or {}
         source = last_utm.get("utm_source") if isinstance(last_utm, dict) else None
         if source:
-            label = UTM_SOURCE_LABELS.get(source, source)
+            source_key = str(source)
+            label = UTM_SOURCE_LABELS.get(source_key, source_key)
             us = utm_stats.setdefault(label, _new_bucket(utm_source=label, last_used=_time_str(b.get("time"))))
             _apply_benefit(us, b)
             us["last_used"] = max(us["last_used"], _time_str(b.get("time")))
@@ -196,6 +198,7 @@ async def transform_financials(session: AsyncSession):
         if not isinstance(last_utm, dict):
             last_utm = {}
         utm_source = last_utm.get("utm_source")
+        utm_source_key = str(utm_source) if utm_source is not None else None
         if b.get("is_invoice_payment"):
             channel = "По счету"
         elif b.get("is_z_link_used"):
@@ -223,7 +226,9 @@ async def transform_financials(session: AsyncSession):
                 "channel": channel,
                 "is_gift": _to_bool(b.get("is_gift")) is True,
                 "utm_source": utm_source,
-                "utm_source_label": UTM_SOURCE_LABELS.get(utm_source, utm_source),
+                "utm_source_label": (
+                    UTM_SOURCE_LABELS.get(utm_source_key, utm_source_key) if utm_source_key else utm_source
+                ),
                 "raw": b,
             }
         )

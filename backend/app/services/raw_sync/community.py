@@ -48,7 +48,7 @@ COMMENTS_MAX_PAGES = 500
 
 async def _sync_review_summaries(session: AsyncSession, token: str) -> None:
     """Review summaries: all review_summary_json in one pass (batches of 100)."""
-    review_ids = []
+    raw_review_ids: list[object] = []
     r = await session.execute(text("SELECT review_summary_json FROM raw_course"))
     for (rs_json,) in r:
         if not rs_json:
@@ -56,12 +56,12 @@ async def _sync_review_summaries(session: AsyncSession, token: str) -> None:
         try:
             rid = json.loads(rs_json) if isinstance(rs_json, str) else rs_json
             if isinstance(rid, (list, tuple)):
-                review_ids.extend(rid)
+                raw_review_ids.extend(rid)
             else:
-                review_ids.append(rid)
+                raw_review_ids.append(rid)
         except (json.JSONDecodeError, TypeError):
             pass
-    review_ids = sorted({rid for value in review_ids if (rid := _as_int(value)) is not None})
+    review_ids: list[int] = sorted({rid for value in raw_review_ids if (rid := _as_int(value)) is not None})
 
     review_summaries = []
     failed_batches = 0

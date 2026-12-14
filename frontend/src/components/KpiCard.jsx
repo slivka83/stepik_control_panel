@@ -79,14 +79,7 @@ function KpiCard({
           <>
             <span className={`font-mono mx-1 ${secondHighlight ? textColor || '' : '!text-gray-500'}`}>+</span>
             <span className={secondHighlight ? textColor || '' : '!text-gray-500'}>
-              <CountUp
-                end={secondValue}
-                duration={1.5}
-                redraw={false}
-                preserveValue
-                decimals={dp}
-                formattingFn={fmt}
-              />
+              <CountUp end={secondValue} duration={1.5} redraw={false} preserveValue decimals={dp} formattingFn={fmt} />
             </span>
           </>
         )}

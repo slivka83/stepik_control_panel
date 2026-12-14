@@ -195,7 +195,10 @@ export default function CourseFunnel({ courses = [], courseId, view = 'modules',
             </thead>
             <tbody>
               {rows.map((row, i) => (
-                <tr key={`${row.key}-${row.lesson_number ?? row.module_number ?? i}`} className="border-t border-gray-800">
+                <tr
+                  key={`${row.key}-${row.lesson_number ?? row.module_number ?? i}`}
+                  className="border-t border-gray-800"
+                >
                   <td className="py-1.5 pr-2 truncate max-w-[180px]" title={row.label}>
                     <span
                       className="inline-block w-2 h-2 rounded-sm mr-2 align-middle"

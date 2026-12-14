@@ -12,15 +12,50 @@ const modules = [
         lesson_number: 1,
         title: 'Линейная регрессия',
         steps: [
-          { step_id: 500, lesson_id: 10, step_number: 1, block: 'text', viewed_by: 100, total: 50, correct: 40, correct_ratio: 0.8, grade: 4.86, grade_votes: 14 },
-          { step_id: 501, lesson_id: 10, step_number: 2, block: 'code', viewed_by: 200, total: 60, correct: 30, correct_ratio: 0.5, grade: 3.5, grade_votes: 4 },
+          {
+            step_id: 500,
+            lesson_id: 10,
+            step_number: 1,
+            block: 'text',
+            viewed_by: 100,
+            total: 50,
+            correct: 40,
+            correct_ratio: 0.8,
+            grade: 4.86,
+            grade_votes: 14,
+          },
+          {
+            step_id: 501,
+            lesson_id: 10,
+            step_number: 2,
+            block: 'code',
+            viewed_by: 200,
+            total: 60,
+            correct: 30,
+            correct_ratio: 0.5,
+            grade: 3.5,
+            grade_votes: 4,
+          },
         ],
       },
       {
         lesson_id: 11,
         lesson_number: 2,
         title: 'Логистика',
-        steps: [{ step_id: 502, lesson_id: 11, step_number: 1, block: 'external-grader', viewed_by: null, total: 0, correct: 0, correct_ratio: null, grade: null, grade_votes: 0 }],
+        steps: [
+          {
+            step_id: 502,
+            lesson_id: 11,
+            step_number: 1,
+            block: 'external-grader',
+            viewed_by: null,
+            total: 0,
+            correct: 0,
+            correct_ratio: null,
+            grade: null,
+            grade_votes: 0,
+          },
+        ],
       },
     ],
   },
@@ -47,7 +82,9 @@ describe('CourseStructureMatrix', () => {
 
   it('renders step cells with metric values', () => {
     render(<CourseStructureMatrix modules={modules} metric="views" />);
-    const link = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
+    const link = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
     expect(link).toBeTruthy();
     expect(link).toHaveAttribute('target', '_blank');
     expect(link.textContent).toBe('100');
@@ -63,7 +100,20 @@ describe('CourseStructureMatrix', () => {
             lesson_id: 10,
             lesson_number: 1,
             title: 'Урок',
-            steps: [{ step_id: 500, lesson_id: 10, step_number: 1, block: 'text', viewed_by: 1200, total: 20000, correct: 1500, correct_ratio: 0.8, grade: 4.0, grade_votes: 2 }],
+            steps: [
+              {
+                step_id: 500,
+                lesson_id: 10,
+                step_number: 1,
+                block: 'text',
+                viewed_by: 1200,
+                total: 20000,
+                correct: 1500,
+                correct_ratio: 0.8,
+                grade: 4.0,
+                grade_votes: 2,
+              },
+            ],
           },
         ],
       },
@@ -74,33 +124,45 @@ describe('CourseStructureMatrix', () => {
 
   it('renders average user grade in cells', () => {
     render(<CourseStructureMatrix modules={modules} metric="grade" />);
-    const link = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
+    const link = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
     expect(link.textContent).toBe('4,86');
   });
 
   it('renders dash in grade cell when no votes', () => {
     render(<CourseStructureMatrix modules={modules} metric="grade" />);
-    const link = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
+    const link = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
     expect(link.textContent).toBe('—');
   });
 
   it('renders success percentage in cells', () => {
     render(<CourseStructureMatrix modules={modules} metric="correct" />);
-    const link = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
+    const link = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
     expect(link.textContent).toBe('80%');
-    const empty = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
+    const empty = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
     expect(empty.textContent).toBe('—');
   });
 
   it('renders dash in success cell when no submissions', () => {
     render(<CourseStructureMatrix modules={modules} metric="correct" />);
-    const link = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
+    const link = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
     expect(link.textContent).toBe('—');
   });
 
   it('renders submitted count cells', () => {
     render(<CourseStructureMatrix modules={modules} metric="submitted" />);
-    const link = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
+    const link = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
     expect(link.textContent).toBe('50');
   });
 
@@ -140,7 +202,9 @@ describe('CourseStructureMatrix', () => {
 
   it('renders block letter in cells', () => {
     render(<CourseStructureMatrix modules={modules} metric="block" />);
-    const link = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
+    const link = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/1');
     expect(link.textContent).toBe('Т');
   });
 
@@ -152,7 +216,9 @@ describe('CourseStructureMatrix', () => {
 
   it('shows tooltip with step metrics on hover', () => {
     render(<CourseStructureMatrix modules={modules} metric="grade" />);
-    const cell = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/2');
+    const cell = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/10/step/2');
     fireEvent.mouseEnter(cell, { clientX: 10, clientY: 10 });
     expect(screen.getByText(/Шаг 2/)).toBeInTheDocument();
     expect(screen.getByText(/Просмотры: 200/)).toBeInTheDocument();
@@ -165,7 +231,9 @@ describe('CourseStructureMatrix', () => {
 
   it('shows tooltip with dash grade and success rate for a step without votes', () => {
     render(<CourseStructureMatrix modules={modules} metric="grade" />);
-    const cell = screen.getAllByRole('link').find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
+    const cell = screen
+      .getAllByRole('link')
+      .find((l) => l.getAttribute('href') === 'https://stepik.org/lesson/11/step/1');
     fireEvent.mouseEnter(cell, { clientX: 10, clientY: 10 });
     expect(screen.getByText(/Успешность: —/)).toBeInTheDocument();
     expect(screen.getByText(/Оценка: —/)).toBeInTheDocument();

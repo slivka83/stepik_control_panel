@@ -154,7 +154,10 @@ def _drop_mart_tables() -> None:
         ("mart_certificates", ["ix_mart_certificates_course_id", "ix_mart_certificates_stepik_course_id"]),
         ("mart_comments", ["ix_mart_comments_course_id", "ix_mart_comments_stepik_course_id"]),
         ("mart_steps", ["ix_mart_steps_course_id", "ix_mart_steps_stepik_course_id"]),
-        ("mart_lessons", ["ix_mart_lessons_course_id", "ix_mart_lessons_stepik_course_id", "ix_mart_lessons_lesson_id"]),
+        (
+            "mart_lessons",
+            ["ix_mart_lessons_course_id", "ix_mart_lessons_stepik_course_id", "ix_mart_lessons_lesson_id"],
+        ),
         ("mart_modules", ["ix_mart_modules_course_id", "ix_mart_modules_stepik_course_id"]),
     ]:
         for index in indexes:

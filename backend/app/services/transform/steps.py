@@ -123,16 +123,16 @@ async def transform_steps(session: AsyncSession):
                 has_lesson = lesson_id in lesson_info
                 if has_lesson:
                     lesson_number += 1
-                attr = {
+                lesson_attr_entry = {
                     "course": course_int,
                     "module_number": module_number,
                     "lesson_number": lesson_number if has_lesson else None,
                     "module_title": info["title"],
                 }
                 if existing is None:
-                    lesson_attr[lesson_id] = attr
+                    lesson_attr[lesson_id] = lesson_attr_entry
                 if has_lesson:
-                    unit_entries.append({"lesson_id": lesson_id, **attr})
+                    unit_entries.append({"lesson_id": lesson_id, **lesson_attr_entry})
 
     module_rows = []
     lesson_rows = []

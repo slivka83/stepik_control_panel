@@ -218,7 +218,8 @@ async def get_students(
             if sort == "name":
                 return m.name
             if sort == "cohort_status":
-                return COHORT_RANK.get(row.get("cohort_status") or m.cohort_status, 99)
+                status = row.get("cohort_status") or m.cohort_status
+                return COHORT_RANK.get(str(status), 99) if status is not None else 99
             if sort == "last_activity":
                 # Не подставляем account-wide активность: она относится к
                 # другому набору курсов.
